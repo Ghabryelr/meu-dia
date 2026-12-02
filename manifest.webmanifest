@@ -1,6 +1,6 @@
 {
-  "name": "Meu dia",
-  "short_name": "Meu dia",
+  "name": "Progress Day",
+  "short_name": "Progress Day",
   "description": "Tarefas, foco, hábitos e notas.",
   "lang": "pt-BR",
   "start_url": "./",
