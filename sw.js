@@ -1,6 +1,6 @@
 // Meu dia — service worker: deixa a app abrir offline.
 // Ao mudar qualquer arquivo da app, aumente o número da versão abaixo.
-const VERSAO = 'meu-dia-v1';
+const VERSAO = 'meu-dia-v2';
 const ARQUIVOS = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {

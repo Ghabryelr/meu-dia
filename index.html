@@ -99,19 +99,34 @@ summary{cursor:pointer;color:var(--mut);min-height:32px}
 .set label{display:grid;gap:4px;font-size:13px;color:var(--mut)}
 .set input{width:96px}
 /* hábitos */
-.hab{display:grid;grid-template-columns:minmax(0,1fr) repeat(7,34px) 52px 30px;gap:4px;align-items:center;padding:4px 0}
-.hab.head{font-size:12px;color:var(--mut);text-align:center}
-.hab.head span:first-child{text-align:left}
-.hn{overflow-wrap:anywhere;font-size:15px}
-.dot{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0}
+.hhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.hhead h2{margin:0}
+.wk{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--mut)}
+.wk button{width:40px;height:40px;border:1px solid var(--line);background:var(--bg);border-radius:10px;font-size:18px;line-height:1}
+.wk button:disabled{opacity:.3;cursor:default}
+.wk span{min-width:118px;text-align:center;white-space:nowrap}
+.hab{display:grid;grid-template-columns:minmax(0,1fr) repeat(7,42px) 52px 34px;gap:6px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.hab.head{font-size:12px;color:var(--mut);text-align:center;line-height:1.25;border:0;padding:4px 0 0}
+.hab.head b{display:block;font:600 14px Outfit,Inter,sans-serif;color:var(--ink)}
+.hab.head .td,.hab.head .td b{color:var(--acc)}
+.hn{overflow-wrap:anywhere;font-size:15px;font-weight:500}
+.hn small{display:block;font-size:12px;color:var(--mut);font-weight:400}
+.dot{width:42px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0;justify-self:center}
 .dot.on{background:var(--ok);border-color:var(--ok)}
 .dot.today{box-shadow:inset 0 0 0 2px var(--acc)}
 .dot.on.today{box-shadow:inset 0 0 0 2px var(--acc),inset 0 0 0 4px var(--ok)}
-.streak{font-size:13px;color:var(--mut);text-align:right;white-space:nowrap}
-.streak b{color:var(--ink);font-family:Outfit}
-.hab .del{width:30px;height:34px;font-size:18px}
-form.addh{display:flex;gap:8px;margin-top:10px}
+.dot:disabled{opacity:.35;cursor:default;border-style:dashed}
+.cnt{font:600 16px Outfit,Inter,sans-serif;text-align:right;white-space:nowrap}
+.cnt small{color:var(--mut);font-weight:400;font-size:13px}
+.hab .del{width:34px;height:38px;font-size:18px}
+form.addh{display:flex;gap:8px;margin-top:12px}
 form.addh input{flex:1}
+/* recorrência */
+.rep{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 14px;font-size:14px;color:var(--mut)}
+.chip{min-height:36px;min-width:44px;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:0 10px;font-size:14px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+input:disabled{opacity:.45}
+.chk:disabled{opacity:.35;cursor:default}
 /* notas */
 textarea{width:100%;min-height:180px;resize:vertical;line-height:1.6}
 .toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 20px);transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:14px;padding:10px 10px 10px 16px;display:flex;gap:12px;align-items:center;font-size:15px;box-shadow:0 8px 30px #0003;max-width:calc(100% - 32px)}
@@ -120,7 +135,7 @@ textarea{width:100%;min-height:180px;resize:vertical;line-height:1.6}
 @media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:100%}form.add{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}form.add input[type=text]{grid-column:1/-1}form.add .btn{grid-column:1/-1}
 .timer{grid-template-columns:minmax(0,1fr);justify-items:center}.tctl{width:100%}
-.hab{grid-template-columns:repeat(7,minmax(0,1fr)) 40px 30px;gap:4px 6px;padding:6px 0}.hab .hn{grid-column:1/-1;font-weight:500}.dot{width:100%;max-width:40px;height:36px;justify-self:center}.hab.head .lbl{display:none}}
+.hab{grid-template-columns:repeat(7,minmax(0,1fr)) 46px 30px;gap:4px 5px}.hab .hn{grid-column:1/-1}.dot{width:100%;max-width:42px}.hab.head .lbl{display:none}.wk span{min-width:0}}
 </style>
 </head>
 <body>
@@ -137,6 +152,13 @@ textarea{width:100%;min-height:180px;resize:vertical;line-height:1.6}
 </div></header>
 
 <main class="band"><div class="wrap grid">
+  <section class="panel" aria-labelledby="hH" style="grid-column:1/-1">
+    <div class="hhead"><h2 id="hH">Hábitos</h2>
+      <div class="wk"><button type="button" id="wkP" aria-label="Semana anterior">‹</button><span id="wkL">Esta semana</span><button type="button" id="wkN" aria-label="Próxima semana">›</button></div></div>
+    <div id="habs"></div>
+    <form class="addh" id="addH"><input type="text" id="hIn" placeholder="Novo hábito" aria-label="Novo hábito" autocomplete="off"><button class="btn" type="submit">+</button></form>
+  </section>
+
   <section class="panel" aria-labelledby="hT">
     <h2 id="hT">Tarefas</h2>
     <form class="add" id="addT">
@@ -145,10 +167,14 @@ textarea{width:100%;min-height:180px;resize:vertical;line-height:1.6}
       <input type="date" id="tDue" aria-label="Prazo">
       <button class="btn" type="submit">Adicionar</button>
     </form>
+    <div class="rep" id="rep" role="group" aria-label="Repetir toda semana"><span>Repetir:</span>
+      <button type="button" class="chip" data-d="1" aria-pressed="false">Seg</button><button type="button" class="chip" data-d="2" aria-pressed="false">Ter</button><button type="button" class="chip" data-d="3" aria-pressed="false">Qua</button><button type="button" class="chip" data-d="4" aria-pressed="false">Qui</button><button type="button" class="chip" data-d="5" aria-pressed="false">Sex</button><button type="button" class="chip" data-d="6" aria-pressed="false">Sáb</button><button type="button" class="chip" data-d="0" aria-pressed="false">Dom</button><button type="button" class="chip" data-d="all" aria-pressed="false">Todo dia</button>
+    </div>
     <div class="tabs" role="group" aria-label="Filtro">
       <button class="tab" data-f="hoje" type="button">Hoje</button>
       <button class="tab" data-f="pend" type="button">Pendentes</button>
       <button class="tab" data-f="feitas" type="button">Feitas</button>
+      <button class="tab" data-f="rec" type="button">Recorrentes</button>
       <input type="text" id="q" placeholder="Buscar" aria-label="Buscar tarefas">
     </div>
     <ul id="list"></ul>
@@ -174,11 +200,6 @@ textarea{width:100%;min-height:180px;resize:vertical;line-height:1.6}
       </details>
     </section>
 
-    <section class="panel" aria-labelledby="hH">
-      <h2 id="hH">Hábitos</h2>
-      <div id="habs"></div>
-      <form class="addh" id="addH"><input type="text" id="hIn" placeholder="Novo hábito" aria-label="Novo hábito" autocomplete="off"><button class="btn" type="submit">+</button></form>
-    </section>
   </div>
 
   <section class="panel" aria-labelledby="hN" style="grid-column:1/-1">
@@ -207,15 +228,20 @@ const pad=n=>String(n).padStart(2,'0');
 const dk=d=>{const z=new Date(d);return z.getFullYear()+'-'+pad(z.getMonth()+1)+'-'+pad(z.getDate())};
 const today=()=>dk(Date.now());
 const addDays=(k,n)=>{const [y,m,d]=k.split('-').map(Number);return dk(new Date(y,m-1,d+n))};
+const DN=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+const dow=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d).getDay()};
+const daysLabel=ds=>ds.length===7?'todo dia':[1,2,3,4,5,6,0].filter(d=>ds.includes(d)).map(d=>DN[d]).join(', ');
 const uid=()=>Math.random().toString(36).slice(2,10);
 const LS='meu-dia-v1';
 
 function seed(){const t=today();return{v:1,at:0,sample:true,filter:'hoje',
  tasks:[{id:uid(),t:'Planejar a semana',p:3,due:t,tag:'pessoal',done:false},{id:uid(),t:'Responder e-mails pendentes',p:2,due:t,tag:'trabalho',done:false},{id:uid(),t:'Marcar consulta no dentista',p:1,due:addDays(t,3),tag:'saúde',done:false},{id:uid(),t:'Separar roupas para lavar',p:1,due:'',tag:'',done:true,doneAt:t}],
  habits:[{id:uid(),n:'Beber 2 L de água',d:{[addDays(t,-1)]:1,[addDays(t,-2)]:1}},{id:uid(),n:'Ler 20 minutos',d:{[addDays(t,-1)]:1}},{id:uid(),n:'Exercício',d:{[addDays(t,-3)]:1}}],
+ recs:[{id:uid(),t:'Levar o lixo para fora',p:2,tag:'casa',days:[1,4],doneOn:{}}],
  focus:{w:25,b:5,log:{},n:{}},notes:''}}
 function norm(s){const b=seed();s=s&&typeof s==='object'?s:b;
  s.tasks=Array.isArray(s.tasks)?s.tasks:[];s.habits=Array.isArray(s.habits)?s.habits:[];
+ s.recs=(Array.isArray(s.recs)?s.recs:[]).filter(r=>r&&r.t);s.recs.forEach(r=>{r.days=Array.isArray(r.days)?r.days:[];r.doneOn=r.doneOn&&typeof r.doneOn==='object'?r.doneOn:{}});
  s.focus=Object.assign({w:25,b:5,log:{},n:{}},s.focus||{});s.notes=typeof s.notes==='string'?s.notes:'';s.filter=s.filter||'hoje';return s}
 let S;try{S=norm(JSON.parse(localStorage.getItem(LS)))}catch(e){S=null}
 if(!S||!S.at&&!S.tasks.length&&!S.habits.length)S=norm(null);
@@ -242,45 +268,59 @@ function header(){const n=new Date(),h=n.getHours();
  const ds=n.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});$('#date').textContent=ds.charAt(0).toUpperCase()+ds.slice(1);
  $('#greet').textContent=h<12?'Bom dia':h<18?'Boa tarde':'Boa noite';
  const t=today(),hab=S.habits.filter(x=>x.d[t]).length;
- $('#sTasks').textContent=S.tasks.filter(x=>x.done&&x.doneAt===t).length;
+ $('#sTasks').textContent=S.tasks.filter(x=>x.done&&x.doneAt===t).length+S.recs.filter(r=>r.doneOn[t]).length;
  $('#sFocus').textContent=S.focus.log[t]||0;
  $('#sHab').innerHTML=hab+'<i>/</i>'+S.habits.length}
 
 /* ---------- tarefas ---------- */
 const PRI={3:'Alta',2:'Média',1:'Baixa'};
 const fmtDue=k=>{const t=today();if(k===t)return'hoje';if(k===addDays(t,1))return'amanhã';if(k===addDays(t,-1))return'ontem';const [y,m,d]=k.split('-');return d+'/'+m};
-function visible(){const t=today(),q=$('#q').value.trim().toLowerCase(),f=S.filter;
- return S.tasks.filter(x=>{if(q&&!(x.t+' '+x.tag).toLowerCase().includes(q))return false;
-  if(f==='feitas')return x.done;if(f==='pend')return!x.done;
-  return x.done?x.doneAt===t:(!x.due||x.due<=t)})
+function recToday(){const t=today(),w=dow(t);return S.recs.filter(r=>r.days.includes(w)).map(r=>({...r,k:'r',today:true,done:!!r.doneOn[t]}))}
+function visible(){const t=today(),w=dow(t),q=$('#q').value.trim().toLowerCase(),f=S.filter;
+ const okQ=x=>!q||(x.t+' '+(x.tag||'')).toLowerCase().includes(q);
+ if(f==='rec')return S.recs.map(r=>({...r,k:'r',today:r.days.includes(w),done:r.days.includes(w)&&!!r.doneOn[t]})).filter(okQ)
+  .sort((a,b)=>(b.today-a.today)||(b.p-a.p)||a.t.localeCompare(b.t));
+ const one=S.tasks.map(x=>({...x,k:'t'})).filter(x=>{if(f==='feitas')return x.done;if(f==='pend')return!x.done;return x.done?x.doneAt===t:(!x.due||x.due<=t)});
+ const rec=recToday().filter(x=>f==='feitas'?x.done:f==='pend'?!x.done:true);
+ return one.concat(rec).filter(okQ)
  .sort((a,b)=>(a.done-b.done)||(b.p-a.p)||((a.due||'9')<(b.due||'9')?-1:(a.due||'9')>(b.due||'9')?1:0))}
 function renderTasks(){const t=today(),v=visible();
  document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===S.filter));
- $('#list').innerHTML=v.length?v.map(x=>`<li class="task${x.done?' done':''}" data-id="${esc(x.id)}">
-  <button class="chk" data-a="tog" aria-label="${x.done?'Desmarcar':'Concluir'}"><span></span></button>
+ $('#list').innerHTML=v.length?v.map(x=>`<li class="task${x.done?' done':''}" data-id="${esc(x.id)}" data-k="${x.k}">
+  <button class="chk" data-a="tog" aria-label="${x.done?'Desmarcar':'Concluir'}"${x.k==='r'&&!x.today?' disabled title="Não é dia desta tarefa"':''}><span></span></button>
   <div><div class="tt" data-a="ed" tabindex="0">${esc(x.t)}</div><div class="meta">
    ${x.p!=2?`<span class="pill p-${x.p==3?'alta':'baixa'}">${PRI[x.p]}</span>`:''}
    ${x.due?`<span class="${!x.done&&x.due<t?'late':''}">${!x.done&&x.due<t?'atrasada · ':''}${esc(fmtDue(x.due))}</span>`:''}
+   ${x.k==='r'?`<span class="pill">↻ ${esc(daysLabel(x.days))}</span>`:''}
    ${x.tag?`<span>#${esc(x.tag)}</span>`:''}</div></div>
   <button class="del" data-a="del" aria-label="Apagar">×</button></li>`).join('')
- :`<li class="empty">${S.filter==='feitas'?'Nada concluído ainda.':S.filter==='hoje'?'Nada para hoje. Aproveite ou adicione algo acima.':'Nenhuma tarefa pendente.'}</li>`;
+ :`<li class="empty">${S.filter==='rec'?'Nenhuma tarefa recorrente. Ao adicionar uma tarefa, escolha os dias em "Repetir".':S.filter==='feitas'?'Nada concluído ainda.':S.filter==='hoje'?'Nada para hoje. Aproveite ou adicione algo acima.':'Nenhuma tarefa pendente.'}</li>`;
  $('#sampleNote').hidden=!S.sample;
  const sel=$('#fTask'),cur=sel.value;
- sel.innerHTML='<option value="">Focando em… (opcional)</option>'+S.tasks.filter(x=>!x.done).map(x=>`<option value="${esc(x.id)}">${esc(x.t)}</option>`).join('');
- sel.value=S.tasks.some(x=>x.id===cur&&!x.done)?cur:''}
+ const opts=S.tasks.filter(x=>!x.done).concat(recToday().filter(x=>!x.done));
+ sel.innerHTML='<option value="">Focando em… (opcional)</option>'+opts.map(x=>`<option value="${esc(x.id)}">${esc(x.t)}</option>`).join('');
+ sel.value=opts.some(x=>x.id===cur)?cur:''}
 $('#addT').addEventListener('submit',e=>{e.preventDefault();let raw=$('#tIn').value.trim();if(!raw)return;
  let tag='';raw=raw.replace(/#([\p{L}\p{N}_-]+)/u,(m,g)=>{tag=g.toLowerCase();return''}).replace(/\s+/g,' ').trim()||raw;
- const due=$('#tDue').value;
- S.tasks.unshift({id:uid(),t:raw,p:+$('#tPri').value,due,tag,done:false});
+ const due=$('#tDue').value,days=repDays();
+ if(days.length){S.recs.push({id:uid(),t:raw,p:+$('#tPri').value,tag,days,doneOn:{}});
+  if(S.filter!=='rec'&&!days.includes(dow(today())))S.filter='rec';setRep([])}
+ else{S.tasks.unshift({id:uid(),t:raw,p:+$('#tPri').value,due,tag,done:false});
+  if(S.filter==='feitas'||S.filter==='rec'||(S.filter==='hoje'&&due>today()))S.filter='pend'}
  $('#tIn').value='';$('#tDue').value='';$('#tPri').value='2';
- if(S.filter==='feitas'||(S.filter==='hoje'&&due>today()))S.filter='pend';
  save();render()});
+const repDays=()=>[...document.querySelectorAll('#rep .chip')].filter(b=>b.dataset.d!=='all'&&b.getAttribute('aria-pressed')==='true').map(b=>+b.dataset.d);
+function setRep(ds){document.querySelectorAll('#rep .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d==='all'?ds.length===7:ds.includes(+b.dataset.d)));$('#tDue').disabled=ds.length>0}
+$('#rep').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;let ds=repDays();
+ if(b.dataset.d==='all')ds=ds.length===7?[]:[0,1,2,3,4,5,6];else{const d=+b.dataset.d;ds=ds.includes(d)?ds.filter(x=>x!==d):ds.concat(d)}setRep(ds)});
 let undo=null,tt=null;
 function toast(msg,fn){undo=fn;$('#toastT').textContent=msg;$('#toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>{$('#toast').hidden=true;undo=null},6000)}
 $('#undo').addEventListener('click',()=>{if(undo){undo();undo=null;save();render()}$('#toast').hidden=true});
-$('#list').addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(!a)return;const li=a.closest('.task');const i=S.tasks.findIndex(x=>x.id===li.dataset.id);if(i<0)return;const x=S.tasks[i];
- if(a.dataset.a==='tog'){x.done=!x.done;x.doneAt=x.done?today():'';save();render()}
- else if(a.dataset.a==='del'){S.tasks.splice(i,1);save();render();toast('Tarefa apagada',()=>S.tasks.splice(i,0,x))}
+$('#list').addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(!a)return;const li=a.closest('.task');const isR=li.dataset.k==='r',arr=isR?S.recs:S.tasks;const i=arr.findIndex(x=>x.id===li.dataset.id);if(i<0)return;const x=arr[i];
+ if(a.dataset.a==='tog'){const t=today();
+  if(isR){if(!x.days.includes(dow(t)))return;if(x.doneOn[t])delete x.doneOn[t];else x.doneOn[t]=1}
+  else{x.done=!x.done;x.doneAt=x.done?t:''}save();render()}
+ else if(a.dataset.a==='del'){arr.splice(i,1);save();render();toast(isR?'Tarefa recorrente apagada':'Tarefa apagada',()=>arr.splice(i,0,x))}
  else if(a.dataset.a==='ed')edit(a,x)});
 $('#list').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.a==='ed'){e.preventDefault();e.target.click()}});
 function edit(el,x){if(el.querySelector('input'))return;const i=document.createElement('input');i.type='text';i.className='edit';i.value=x.t;i.setAttribute('aria-label','Editar tarefa');el.replaceChildren(i);i.focus();i.select();
@@ -290,12 +330,18 @@ document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{S.f
 $('#q').addEventListener('input',renderTasks);
 
 /* ---------- hábitos ---------- */
-const WD=['D','S','T','Q','Q','S','S'];
+let wk=0;
+const fmtD=k=>k.slice(8)+'/'+k.slice(5,7);
 function streak(h){let k=today(),n=0;if(!h.d[k])k=addDays(k,-1);while(h.d[k]){n++;k=addDays(k,-1)}return n}
-function renderHabits(){const t=today(),days=[...Array(7)].map((_,i)=>addDays(t,i-6));
- const head=`<div class="hab head"><span class="lbl">Últimos 7 dias</span>${days.map(k=>{const [y,m,d]=k.split('-').map(Number);return`<span>${WD[new Date(y,m-1,d).getDay()]}</span>`}).join('')}<span>seq.</span><span></span></div>`;
- $('#habs').innerHTML=S.habits.length?head+S.habits.map(h=>`<div class="hab" data-id="${esc(h.id)}"><span class="hn">${esc(h.n)}</span>${days.map(k=>`<button class="dot${h.d[k]?' on':''}${k===t?' today':''}" data-k="${k}" aria-pressed="${!!h.d[k]}" aria-label="${esc(h.n)} em ${esc(fmtDue(k))}"></button>`).join('')}<span class="streak"><b>${streak(h)}</b> d</span><button class="del" data-a="delh" aria-label="Apagar hábito">×</button></div>`).join('')
+function weekDays(){const t=today(),mon=addDays(t,-((dow(t)+6)%7)+wk*7);return [...Array(7)].map((_,i)=>addDays(mon,i))}
+function renderHabits(){const t=today(),days=weekDays();
+ $('#wkL').textContent=wk===0?'Esta semana':wk===-1?'Semana passada':fmtD(days[0])+' a '+fmtD(days[6]);$('#wkN').disabled=wk>=0;
+ const head=`<div class="hab head"><span class="lbl"></span>${days.map(k=>`<span class="${k===t?'td':''}">${DN[dow(k)]}<b>${+k.slice(8)}</b></span>`).join('')}<span>semana</span><span></span></div>`;
+ $('#habs').innerHTML=S.habits.length?head+S.habits.map(h=>{const s=streak(h),c=days.filter(k=>h.d[k]).length;
+  return`<div class="hab" data-id="${esc(h.id)}"><span class="hn">${esc(h.n)}${s>1?`<small>sequência de ${s} dias seguidos</small>`:''}</span>${days.map(k=>`<button class="dot${h.d[k]?' on':''}${k===t?' today':''}" data-k="${k}" aria-pressed="${!!h.d[k]}" aria-label="${esc(h.n)}, ${DN[dow(k)]} ${+k.slice(8)}"${k>t?' disabled':''}></button>`).join('')}<span class="cnt">${c}<small>/7</small></span><button class="del" data-a="delh" aria-label="Apagar hábito">×</button></div>`}).join('')
  :'<p class="empty">Adicione um hábito para acompanhar.</p>'}
+$('#wkP').addEventListener('click',()=>{wk--;renderHabits()});
+$('#wkN').addEventListener('click',()=>{if(wk<0){wk++;renderHabits()}});
 $('#habs').addEventListener('click',e=>{const row=e.target.closest('.hab');if(!row||!row.dataset.id)return;const i=S.habits.findIndex(x=>x.id===row.dataset.id);if(i<0)return;const h=S.habits[i];
  const d=e.target.closest('.dot');if(d){const k=d.dataset.k;if(h.d[k])delete h.d[k];else h.d[k]=1;save();render();return}
  if(e.target.closest('[data-a=delh]')){S.habits.splice(i,1);save();render();toast('Hábito apagado',()=>S.habits.splice(i,0,h))}});
